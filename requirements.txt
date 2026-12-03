@@ -1,0 +1,5 @@
+numpy
+scipy
+opencv-python
+# yalnizca --detector yolo icin:
+ultralytics
