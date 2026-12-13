@@ -1,26 +1,26 @@
-# IHA Takibi: Kamera Hareketi Telafili, NWD Tabanli Gelistirilmis ByteTrack
+# IHA Takibi: Kamera Hareketi Telafili, NWD Tabanlı Geliştirilmiş ByteTrack
 
-Zhang vd., "UAV Hunter" (Drones, 2024) makalesinin tespit ve takip kismini temel alan uygulama (ag yakalama kapsam disi).
-Takipci: ivmeli Kalman, guvene duyarli olcum gurultusu, NWD tabanli iliskilendirme, kamera hareketi telafisi.
+Zhang vd., "UAV Hunter" (Drones, 2024) makalesinin tespit ve takip kısmını temel alan uygulama (ag yakalama kapsam dışı).
+Takipçi: ivmeli Kalman, güvene duyarlı ölçüm gürültüsü, NWD tabanlı ilişkilendirme, kamera hareketi telafisi.
 
 ## Kurulum
     pip install -r requirements.txt
 
-## Anti-UAV verisi (bu depoda yok, ayri indirilir)
-Anti-UAV300 veri kumesini indirin ve dizi klasorlerini `veri/` altina koyun
+## Anti-UAV verisi (bu depoda yok, ayrı indirilir)
+Anti-UAV300 veri kümesini indirin ve dizi klasörlerini `veri/` altına koyun
 (her klasorde `infrared.mp4` ve `infrared.json` olmali).
 
-## Canli takip (pencere acilir, q: cikis, bosluk: durdur)
+## Canlı takip (pencere açılır, q: çıkış, boşluk: durdur)
     python uav_track.py --video veri\DIZI\infrared.mp4 --gt veri\DIZI\infrared_gt.txt --detector bright --tracker ours --show --out canli.mp4
-Once etiketi hazirlayin: `python anti_uav_prepare.py veri\DIZI --mod infrared`
-`--tracker bytetrack` ile referans yontem calisir. `--gt` istege baglidir.
+Önce etiketi hazırlayın: `python anti_uav_prepare.py veri\DIZI --mod infrared`
+`--tracker bytetrack` ile referans yöntem çalışır. `--gt` isteğe bağlıdır.
 
-## Tum dizilerde karsilastirma
+## Tüm dizilerde karşılaştırma
     python batch_ir.py veri
 
-## Yan yana gosterim
+## Yan yana gösterim
     python demo.py veri\DIZI
 
-## Sonuclar (Anti-UAV IR, MOTA / kimlik degisimi)
-Ayara hic girmeyen 5 dizi: ByteTrack 60,8 / 25,4; onerilen 65,1 / 13,4.
-Sinirliliklar: dron bina onune girince basarisiz; yalnizca IR kipi gercek veride denendi; RGB ve YOLO kipleri denenmedi.
+## Sonuçlar (Anti-UAV IR, MOTA / kimlik değişimi)
+Ayara hiç girmeyen 5 dizi: ByteTrack 60,8 / 25,4; onerilen 65,1 / 13,4.
+Sınırlılıklar: dron bina önüne girince başarısız; yalnızca IR kipi gerçek veride denendi; RGB ve YOLO kipleri denenmedi.
