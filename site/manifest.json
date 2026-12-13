@@ -1,0 +1,394 @@
+{
+ "sequences": [
+  {
+   "name": "20190925_111757_1_1",
+   "video": "20190925_111757_1_1/video.mp4",
+   "fps": 20.0,
+   "width": 640,
+   "height": 512,
+   "frames": 1000,
+   "gt": "20190925_111757_1_1/gt.txt",
+   "trackers": {
+    "bytetrack": "20190925_111757_1_1/bytetrack.csv",
+    "ours": "20190925_111757_1_1/ours.csv"
+   }
+  },
+  {
+   "name": "20190925_111757_1_2",
+   "video": "20190925_111757_1_2/video.mp4",
+   "fps": 20.0,
+   "width": 640,
+   "height": 512,
+   "frames": 1000,
+   "gt": "20190925_111757_1_2/gt.txt",
+   "trackers": {
+    "bytetrack": "20190925_111757_1_2/bytetrack.csv",
+    "ours": "20190925_111757_1_2/ours.csv"
+   }
+  },
+  {
+   "name": "20190925_111757_1_3",
+   "video": "20190925_111757_1_3/video.mp4",
+   "fps": 20.0,
+   "width": 640,
+   "height": 512,
+   "frames": 1000,
+   "gt": "20190925_111757_1_3/gt.txt",
+   "trackers": {
+    "bytetrack": "20190925_111757_1_3/bytetrack.csv",
+    "ours": "20190925_111757_1_3/ours.csv"
+   }
+  },
+  {
+   "name": "20190925_111757_1_4",
+   "video": "20190925_111757_1_4/video.mp4",
+   "fps": 20.0,
+   "width": 640,
+   "height": 512,
+   "frames": 1000,
+   "gt": "20190925_111757_1_4/gt.txt",
+   "trackers": {
+    "bytetrack": "20190925_111757_1_4/bytetrack.csv",
+    "ours": "20190925_111757_1_4/ours.csv"
+   }
+  },
+  {
+   "name": "20190925_111757_1_5",
+   "video": "20190925_111757_1_5/video.mp4",
+   "fps": 20.0,
+   "width": 640,
+   "height": 512,
+   "frames": 1000,
+   "gt": "20190925_111757_1_5/gt.txt",
+   "trackers": {
+    "bytetrack": "20190925_111757_1_5/bytetrack.csv",
+    "ours": "20190925_111757_1_5/ours.csv"
+   }
+  },
+  {
+   "name": "20190925_111757_1_6",
+   "video": "20190925_111757_1_6/video.mp4",
+   "fps": 20.0,
+   "width": 640,
+   "height": 512,
+   "frames": 1000,
+   "gt": "20190925_111757_1_6/gt.txt",
+   "trackers": {
+    "bytetrack": "20190925_111757_1_6/bytetrack.csv",
+    "ours": "20190925_111757_1_6/ours.csv"
+   }
+  },
+  {
+   "name": "20190925_111757_1_7",
+   "video": "20190925_111757_1_7/video.mp4",
+   "fps": 20.0,
+   "width": 640,
+   "height": 512,
+   "frames": 1000,
+   "gt": "20190925_111757_1_7/gt.txt",
+   "trackers": {
+    "bytetrack": "20190925_111757_1_7/bytetrack.csv",
+    "ours": "20190925_111757_1_7/ours.csv"
+   }
+  },
+  {
+   "name": "20190925_111757_1_8",
+   "video": "20190925_111757_1_8/video.mp4",
+   "fps": 20.0,
+   "width": 640,
+   "height": 512,
+   "frames": 1000,
+   "gt": "20190925_111757_1_8/gt.txt",
+   "trackers": {
+    "bytetrack": "20190925_111757_1_8/bytetrack.csv",
+    "ours": "20190925_111757_1_8/ours.csv"
+   }
+  },
+  {
+   "name": "20190925_111757_1_9",
+   "video": "20190925_111757_1_9/video.mp4",
+   "fps": 20.0,
+   "width": 640,
+   "height": 512,
+   "frames": 1000,
+   "gt": "20190925_111757_1_9/gt.txt",
+   "trackers": {
+    "bytetrack": "20190925_111757_1_9/bytetrack.csv",
+    "ours": "20190925_111757_1_9/ours.csv"
+   }
+  },
+  {
+   "name": "20190925_124000_1_3",
+   "video": "20190925_124000_1_3/video.mp4",
+   "fps": 20.0,
+   "width": 640,
+   "height": 512,
+   "frames": 1000,
+   "gt": "20190925_124000_1_3/gt.txt",
+   "trackers": {
+    "bytetrack": "20190925_124000_1_3/bytetrack.csv",
+    "ours": "20190925_124000_1_3/ours.csv"
+   }
+  },
+  {
+   "name": "20190925_124000_1_5",
+   "video": "20190925_124000_1_5/video.mp4",
+   "fps": 20.0,
+   "width": 640,
+   "height": 512,
+   "frames": 1000,
+   "gt": "20190925_124000_1_5/gt.txt",
+   "trackers": {
+    "bytetrack": "20190925_124000_1_5/bytetrack.csv",
+    "ours": "20190925_124000_1_5/ours.csv"
+   }
+  },
+  {
+   "name": "20190925_124000_1_7",
+   "video": "20190925_124000_1_7/video.mp4",
+   "fps": 20.0,
+   "width": 640,
+   "height": 512,
+   "frames": 1000,
+   "gt": "20190925_124000_1_7/gt.txt",
+   "trackers": {
+    "bytetrack": "20190925_124000_1_7/bytetrack.csv",
+    "ours": "20190925_124000_1_7/ours.csv"
+   }
+  },
+  {
+   "name": "20190925_124612_1_3",
+   "video": "20190925_124612_1_3/video.mp4",
+   "fps": 20.0,
+   "width": 640,
+   "height": 512,
+   "frames": 1000,
+   "gt": "20190925_124612_1_3/gt.txt",
+   "trackers": {
+    "bytetrack": "20190925_124612_1_3/bytetrack.csv",
+    "ours": "20190925_124612_1_3/ours.csv"
+   }
+  },
+  {
+   "name": "20190925_124612_1_5",
+   "video": "20190925_124612_1_5/video.mp4",
+   "fps": 20.0,
+   "width": 640,
+   "height": 512,
+   "frames": 1000,
+   "gt": "20190925_124612_1_5/gt.txt",
+   "trackers": {
+    "bytetrack": "20190925_124612_1_5/bytetrack.csv",
+    "ours": "20190925_124612_1_5/ours.csv"
+   }
+  },
+  {
+   "name": "20190925_124612_1_7",
+   "video": "20190925_124612_1_7/video.mp4",
+   "fps": 20.0,
+   "width": 640,
+   "height": 512,
+   "frames": 1000,
+   "gt": "20190925_124612_1_7/gt.txt",
+   "trackers": {
+    "bytetrack": "20190925_124612_1_7/bytetrack.csv",
+    "ours": "20190925_124612_1_7/ours.csv"
+   }
+  },
+  {
+   "name": "20190925_134301_1_3",
+   "video": "20190925_134301_1_3/video.mp4",
+   "fps": 20.0,
+   "width": 640,
+   "height": 512,
+   "frames": 1000,
+   "gt": "20190925_134301_1_3/gt.txt",
+   "trackers": {
+    "bytetrack": "20190925_134301_1_3/bytetrack.csv",
+    "ours": "20190925_134301_1_3/ours.csv"
+   }
+  },
+  {
+   "name": "20190925_134301_1_5",
+   "video": "20190925_134301_1_5/video.mp4",
+   "fps": 20.0,
+   "width": 640,
+   "height": 512,
+   "frames": 1000,
+   "gt": "20190925_134301_1_5/gt.txt",
+   "trackers": {
+    "bytetrack": "20190925_134301_1_5/bytetrack.csv",
+    "ours": "20190925_134301_1_5/ours.csv"
+   }
+  },
+  {
+   "name": "20190925_134301_1_7",
+   "video": "20190925_134301_1_7/video.mp4",
+   "fps": 20.0,
+   "width": 640,
+   "height": 512,
+   "frames": 1000,
+   "gt": "20190925_134301_1_7/gt.txt",
+   "trackers": {
+    "bytetrack": "20190925_134301_1_7/bytetrack.csv",
+    "ours": "20190925_134301_1_7/ours.csv"
+   }
+  },
+  {
+   "name": "20190925_193610_1_3",
+   "video": "20190925_193610_1_3/video.mp4",
+   "fps": 20.0,
+   "width": 640,
+   "height": 512,
+   "frames": 950,
+   "gt": "20190925_193610_1_3/gt.txt",
+   "trackers": {
+    "bytetrack": "20190925_193610_1_3/bytetrack.csv",
+    "ours": "20190925_193610_1_3/ours.csv"
+   }
+  },
+  {
+   "name": "20190925_193610_1_5",
+   "video": "20190925_193610_1_5/video.mp4",
+   "fps": 20.0,
+   "width": 640,
+   "height": 512,
+   "frames": 948,
+   "gt": "20190925_193610_1_5/gt.txt",
+   "trackers": {
+    "bytetrack": "20190925_193610_1_5/bytetrack.csv",
+    "ours": "20190925_193610_1_5/ours.csv"
+   }
+  },
+  {
+   "name": "20190925_200805_1_3",
+   "video": "20190925_200805_1_3/video.mp4",
+   "fps": 20.0,
+   "width": 640,
+   "height": 512,
+   "frames": 1000,
+   "gt": "20190925_200805_1_3/gt.txt",
+   "trackers": {
+    "bytetrack": "20190925_200805_1_3/bytetrack.csv",
+    "ours": "20190925_200805_1_3/ours.csv"
+   }
+  },
+  {
+   "name": "20190925_200805_1_5",
+   "video": "20190925_200805_1_5/video.mp4",
+   "fps": 20.0,
+   "width": 640,
+   "height": 512,
+   "frames": 1000,
+   "gt": "20190925_200805_1_5/gt.txt",
+   "trackers": {
+    "bytetrack": "20190925_200805_1_5/bytetrack.csv",
+    "ours": "20190925_200805_1_5/ours.csv"
+   }
+  },
+  {
+   "name": "20190926_095902_1_3",
+   "video": "20190926_095902_1_3/video.mp4",
+   "fps": 20.0,
+   "width": 640,
+   "height": 512,
+   "frames": 1000,
+   "gt": "20190926_095902_1_3/gt.txt",
+   "trackers": {
+    "bytetrack": "20190926_095902_1_3/bytetrack.csv",
+    "ours": "20190926_095902_1_3/ours.csv"
+   }
+  },
+  {
+   "name": "20190926_095902_1_5",
+   "video": "20190926_095902_1_5/video.mp4",
+   "fps": 20.0,
+   "width": 640,
+   "height": 512,
+   "frames": 1000,
+   "gt": "20190926_095902_1_5/gt.txt",
+   "trackers": {
+    "bytetrack": "20190926_095902_1_5/bytetrack.csv",
+    "ours": "20190926_095902_1_5/ours.csv"
+   }
+  },
+  {
+   "name": "20190926_102042_1_3",
+   "video": "20190926_102042_1_3/video.mp4",
+   "fps": 20.0,
+   "width": 640,
+   "height": 512,
+   "frames": 1000,
+   "gt": "20190926_102042_1_3/gt.txt",
+   "trackers": {
+    "bytetrack": "20190926_102042_1_3/bytetrack.csv",
+    "ours": "20190926_102042_1_3/ours.csv"
+   }
+  },
+  {
+   "name": "20190926_102042_1_5",
+   "video": "20190926_102042_1_5/video.mp4",
+   "fps": 20.0,
+   "width": 640,
+   "height": 512,
+   "frames": 1000,
+   "gt": "20190926_102042_1_5/gt.txt",
+   "trackers": {
+    "bytetrack": "20190926_102042_1_5/bytetrack.csv",
+    "ours": "20190926_102042_1_5/ours.csv"
+   }
+  },
+  {
+   "name": "20190926_111509_1_3",
+   "video": "20190926_111509_1_3/video.mp4",
+   "fps": 20.0,
+   "width": 640,
+   "height": 512,
+   "frames": 1000,
+   "gt": "20190926_111509_1_3/gt.txt",
+   "trackers": {
+    "bytetrack": "20190926_111509_1_3/bytetrack.csv",
+    "ours": "20190926_111509_1_3/ours.csv"
+   }
+  },
+  {
+   "name": "20190926_111509_1_5",
+   "video": "20190926_111509_1_5/video.mp4",
+   "fps": 20.0,
+   "width": 640,
+   "height": 512,
+   "frames": 1000,
+   "gt": "20190926_111509_1_5/gt.txt",
+   "trackers": {
+    "bytetrack": "20190926_111509_1_5/bytetrack.csv",
+    "ours": "20190926_111509_1_5/ours.csv"
+   }
+  },
+  {
+   "name": "20190926_134054_1_3",
+   "video": "20190926_134054_1_3/video.mp4",
+   "fps": 20.0,
+   "width": 640,
+   "height": 512,
+   "frames": 1000,
+   "gt": "20190926_134054_1_3/gt.txt",
+   "trackers": {
+    "bytetrack": "20190926_134054_1_3/bytetrack.csv",
+    "ours": "20190926_134054_1_3/ours.csv"
+   }
+  },
+  {
+   "name": "20190926_134054_1_5",
+   "video": "20190926_134054_1_5/video.mp4",
+   "fps": 20.0,
+   "width": 640,
+   "height": 512,
+   "frames": 1000,
+   "gt": "20190926_134054_1_5/gt.txt",
+   "trackers": {
+    "bytetrack": "20190926_134054_1_5/bytetrack.csv",
+    "ours": "20190926_134054_1_5/ours.csv"
+   }
+  }
+ ]
+}
