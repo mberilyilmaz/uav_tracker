@@ -108,6 +108,58 @@ def _iou1(a, b):
     return i / ((a[2] - a[0]) * (a[3] - a[1]) + (b[2] - b[0]) * (b[3] - b[1]) - i + 1e-9)
 
 
+class LearnedDetector:
+    """Ogrenilmis aday dogrulayici (kizilotesi). Adaylar parlak-leke (white top-hat) ile cok esikte uretilir;
+    her aday icin 13 ozellik (boyut, en-boy, tepe kontrast, halka parlakligi vb.) hesaplanir ve
+    egitilmis bir gradyan artirmali agac modeli (learned_model.json) 'dron olma olasiligi' verir.
+    Model sadece 'ayar' oturumlarinda egitildi; hic gorulmemis oturumlarda sinandi. Ek kutuphane gerekmez (sadece numpy)."""
+    def __init__(self, model_path=None, thr=0.5, thrs=(20, 35, 50), top=95):
+        import json, os
+        p = model_path or os.path.join(os.path.dirname(os.path.abspath(__file__)), "learned_model.json")
+        d = json.load(open(p)); self.init, self.lr, self.thr, self.thrs, self.top = d["init"], d["lr"], thr, thrs, top
+        self.trees = [tuple(np.array(t[k]) for k in ("f", "th", "l", "r", "v")) for t in d["trees"]]
+        self.se = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (61, 61))
+        self.k1, self.k2, self.kc = np.ones((21, 21), np.uint8), np.ones((5, 5), np.uint8), np.ones((5, 5), np.uint8)
+    def _prob(self, X):
+        raw = np.full(len(X), self.init); idx = np.arange(len(X))
+        for f, th, l, r, v in self.trees:
+            node = np.zeros(len(X), int)
+            for _ in range(12):
+                leaf = l[node] == -1
+                go = np.where(X[idx, np.where(leaf, 0, f[node])] <= th[node], l[node], r[node])
+                node = np.where(leaf, node, go)
+            raw += self.lr * v[node]
+        return 1 / (1 + np.exp(-raw))
+    def __call__(self, gray, ego=None):
+        g = cv2.GaussianBlur(gray, (5, 5), 0)
+        th = cv2.morphologyEx(g, cv2.MORPH_TOPHAT, self.se); th[:self.top] = 0
+        B, F = [], []
+        for t in self.thrs:
+            m = cv2.morphologyEx((th > t).astype(np.uint8), cv2.MORPH_CLOSE, self.kc)
+            n, lab, st, _ = cv2.connectedComponentsWithStats(m)
+            for i in range(1, n):
+                x, y, w, h, a = st[i]
+                if a < 60 or w < 8 or max(w, h) > 130: continue
+                pk = float(th[y:y + h, x:x + w].max())
+                if pk < 40: continue
+                x0, y0 = max(0, x - 12), max(0, y - 12); x1, y1 = x + w + 12, y + h + 12
+                sub = (lab[y0:y1, x0:x1] == i).astype(np.uint8)
+                ring = cv2.dilate(sub, self.k1) - cv2.dilate(sub, self.k2)
+                gs = g[y0:y1, x0:x1]; rv = gs[ring > 0]
+                if rv.size == 0: continue
+                inn = float(gs[sub > 0].mean()); rm = float(rv.mean())
+                B.append([x, y, x + w, y + h])
+                F.append([w, h, h / (w + 1e-9), a, a / (w * h + 1e-9), pk, float((rv > inn * 0.8).mean()),
+                          float(np.percentile(rv, 90)), inn, rm, float(rv.std()), inn - rm, t])
+        if not B: return np.zeros((0, 4)), np.zeros(0)
+        p = self._prob(np.array(F, float)); m = p >= self.thr
+        if not m.any(): return np.zeros((0, 4)), np.zeros(0)
+        B, S = np.array(B, float)[m], np.clip(p[m], 0.1, 0.99); keep = []
+        for i in np.argsort(-S):
+            if all(_iou1(B[i], B[j]) < 0.3 for j in keep): keep.append(i)
+        return B[keep], S[keep]
+
+
 class YoloDetector:
     def __init__(self, weights, conf=0.1):
         from ultralytics import YOLO
@@ -125,11 +177,11 @@ def load_gt(path):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--video", required=True); ap.add_argument("--out", default="out.mp4")
-    ap.add_argument("--detector", choices=["motion", "bright", "yolo"], default="motion"); ap.add_argument("--weights")
+    ap.add_argument("--detector", choices=["motion", "bright", "learned", "yolo"], default="motion"); ap.add_argument("--weights")
     ap.add_argument("--tracker", choices=["ours", "bytetrack"], default="ours"); ap.add_argument("--gt"); ap.add_argument("--show", action="store_true", help="canli pencere ac (q: cikis, bosluk: durdur)")
     a = ap.parse_args()
     cfg = dict(mode="xywh", order=2, adaptive=True, nwd=True, cmc=True, min_hits=3) if a.tracker == "ours" else dict(mode="xyah", order=1, min_hits=3)
-    trk = Tracker(**cfg); det = {"motion": MotionDetector, "bright": BrightDetector}.get(a.detector, lambda: YoloDetector(a.weights))()
+    trk = Tracker(**cfg); det = {"motion": MotionDetector, "bright": BrightDetector, "learned": LearnedDetector}.get(a.detector, lambda: YoloDetector(a.weights))()
     cap = cv2.VideoCapture(a.video); W, H = int(cap.get(3)), int(cap.get(4))
     vw = cv2.VideoWriter(a.out, cv2.VideoWriter_fourcc(*"mp4v"), cap.get(5) or 30, (W, H))
     ego_est = EgoEstimator((H, W)); trails = collections.defaultdict(lambda: collections.deque(maxlen=50))

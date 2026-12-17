@@ -1,5 +1,7 @@
 numpy
 scipy
 opencv-python
+# yalnizca web gosterimi icin (site_hazirla.py):
+imageio-ffmpeg
 # yalnizca --detector yolo icin:
 ultralytics
