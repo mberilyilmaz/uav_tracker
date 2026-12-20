@@ -168,6 +168,18 @@ class YoloDetector:
         r = self.m(frame_bgr, conf=self.conf, verbose=False)[0]
         return r.boxes.xyxy.cpu().numpy(), r.boxes.conf.cpu().numpy()
 
+class HybridDetector:
+    """Birlesik dedektor: YOLO (egitilmis agirlik) ve LearnedDetector kutulari birlestirilir, ust uste binenlerden
+    skoru yuksek olan kalir. Iki dedektor birbirini tamamlar: YOLO bazi zor sahnelerde, learned bazi sahnelerde daha iyidir."""
+    def __init__(self, weights, conf=0.1):
+        self.y, self.l = YoloDetector(weights, conf), LearnedDetector()
+    def __call__(self, frame_bgr, ego=None):
+        b1, s1 = self.y(frame_bgr, ego); b2, s2 = self.l(cv2.cvtColor(frame_bgr, cv2.COLOR_BGR2GRAY), ego)
+        b = np.vstack([np.asarray(b1, float).reshape(-1, 4), np.asarray(b2, float).reshape(-1, 4)]); s = np.concatenate([s1, s2]); keep = []
+        for i in np.argsort(-s):
+            if all(_iou1(b[i], b[j]) < 0.5 for j in keep): keep.append(i)
+        return b[keep], s[keep]
+
 def load_gt(path):
     d = collections.defaultdict(list)
     for l in open(path):
@@ -177,11 +189,11 @@ def load_gt(path):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--video", required=True); ap.add_argument("--out", default="out.mp4")
-    ap.add_argument("--detector", choices=["motion", "bright", "learned", "yolo"], default="motion"); ap.add_argument("--weights")
+    ap.add_argument("--detector", choices=["motion", "bright", "learned", "yolo", "hybrid"], default="motion"); ap.add_argument("--weights")
     ap.add_argument("--tracker", choices=["ours", "bytetrack"], default="ours"); ap.add_argument("--gt"); ap.add_argument("--show", action="store_true", help="canli pencere ac (q: cikis, bosluk: durdur)")
     a = ap.parse_args()
     cfg = dict(mode="xywh", order=2, adaptive=True, nwd=True, cmc=True, min_hits=3) if a.tracker == "ours" else dict(mode="xyah", order=1, min_hits=3)
-    trk = Tracker(**cfg); det = {"motion": MotionDetector, "bright": BrightDetector, "learned": LearnedDetector}.get(a.detector, lambda: YoloDetector(a.weights))()
+    trk = Tracker(**cfg); det = {"motion": MotionDetector, "bright": BrightDetector, "learned": LearnedDetector}.get(a.detector, lambda: HybridDetector(a.weights) if a.detector == "hybrid" else YoloDetector(a.weights))()
     cap = cv2.VideoCapture(a.video); W, H = int(cap.get(3)), int(cap.get(4))
     vw = cv2.VideoWriter(a.out, cv2.VideoWriter_fourcc(*"mp4v"), cap.get(5) or 30, (W, H))
     ego_est = EgoEstimator((H, W)); trails = collections.defaultdict(lambda: collections.deque(maxlen=50))
@@ -192,7 +204,7 @@ def main():
         if not ok: break
         fi += 1; gray = cv2.cvtColor(f, cv2.COLOR_BGR2GRAY)
         ego = ego_est(gray) if a.detector == "motion" else None
-        b, s = det(f, ego) if a.detector == "yolo" else det(gray, ego)
+        b, s = det(f, ego) if a.detector in ("yolo", "hybrid") else det(gray, ego)
         out = trk.update(b, s, ego); res.append(out)
         for tid, bx in out:
             x1, y1, x2, y2 = map(int, bx); rows.append([fi, tid, *np.round(bx, 1)])

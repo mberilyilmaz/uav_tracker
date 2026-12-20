@@ -1,0 +1,7 @@
+veri/
+yolo_veri/
+yolo_egitim/
+tespit_onbellek/
+__pycache__/
+*.pkl
+yolov8n.pt
