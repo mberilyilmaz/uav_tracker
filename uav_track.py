@@ -1,6 +1,7 @@
 """IHA tespit + takip uygulamasi.
   python uav_track.py --video in.mp4 --detector motion --out out.mp4 [--gt gt.txt] [--tracker ours|bytetrack]
   python uav_track.py --video in.mp4 --detector yolo --weights drone.pt --out out.mp4
+  python uav_track.py --video multi/MultiUAV-150.mp4 --gt multi/MultiUAV-150.txt --detector multi --show   (coklu IHA)
 Cikti: annotated video, <out>.csv (frame,id,x1,y1,x2,y2), GT verilirse MOTA/IDSW."""
 import argparse, collections, csv, time, numpy as np, cv2
 from tracker import Tracker
@@ -189,11 +190,11 @@ def load_gt(path):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--video", required=True); ap.add_argument("--out", default="out.mp4")
-    ap.add_argument("--detector", choices=["motion", "bright", "learned", "yolo", "hybrid"], default="motion"); ap.add_argument("--weights")
+    ap.add_argument("--detector", choices=["motion", "bright", "learned", "multi", "yolo", "hybrid"], default="motion"); ap.add_argument("--weights")
     ap.add_argument("--tracker", choices=["ours", "bytetrack"], default="ours"); ap.add_argument("--gt"); ap.add_argument("--show", action="store_true", help="canli pencere ac (q: cikis, bosluk: durdur)")
     a = ap.parse_args()
     cfg = dict(mode="xywh", order=2, adaptive=True, nwd=True, cmc=True, min_hits=3) if a.tracker == "ours" else dict(mode="xyah", order=1, min_hits=3)
-    trk = Tracker(**cfg); det = {"motion": MotionDetector, "bright": BrightDetector, "learned": LearnedDetector}.get(a.detector, lambda: HybridDetector(a.weights) if a.detector == "hybrid" else YoloDetector(a.weights))()
+    trk = Tracker(**cfg); det = {"motion": MotionDetector, "bright": BrightDetector, "learned": LearnedDetector, "multi": lambda: __import__("coklu").MultiDetector()}.get(a.detector, lambda: HybridDetector(a.weights) if a.detector == "hybrid" else YoloDetector(a.weights))()
     cap = cv2.VideoCapture(a.video); W, H = int(cap.get(3)), int(cap.get(4))
     vw = cv2.VideoWriter(a.out, cv2.VideoWriter_fourcc(*"mp4v"), cap.get(5) or 30, (W, H))
     ego_est = EgoEstimator((H, W)); trails = collections.defaultdict(lambda: collections.deque(maxlen=50))
@@ -209,7 +210,8 @@ def main():
         for tid, bx in out:
             x1, y1, x2, y2 = map(int, bx); rows.append([fi, tid, *np.round(bx, 1)])
             trails[tid].append(((x1 + x2) // 2, (y1 + y2) // 2))
-            cv2.rectangle(f, (x1, y1), (x2, y2), (0, 0, 255), 2); cv2.putText(f, f"UAV {tid}", (x1, max(12, y1 - 4)), 0, 0.5, (0, 0, 255), 1)
+            ince = a.detector == "multi"
+            cv2.rectangle(f, (x1, y1), (x2, y2), (0, 0, 255), 1 if ince else 2); cv2.putText(f, str(tid) if ince else f"UAV {tid}", (x1, max(12, y1 - 3)), 0, 0.35 if ince else 0.5, (0, 0, 255), 1)
             pts = np.array(trails[tid], np.int32).reshape(-1, 1, 2); cv2.polylines(f, [pts], False, (0, 255, 255), 1)
         vw.write(f)
         if a.show:
@@ -226,4 +228,7 @@ def main():
         from sim_eval import evaluate
         g = load_gt(a.gt); gt = [g.get(i + 1, []) for i in range(fi)]
         print("GT degerlendirme:", {k: round(v, 3) for k, v in evaluate(gt, res).items()})
+        if a.detector == "multi":
+            from merkez_eval import evaluate_merkez
+            print("GT degerlendirme (merkez uzakligi <= 8 px, kucuk hedefler):", {k: round(v, 3) for k, v in evaluate_merkez(gt, res).items()})
 if __name__ == "__main__": main()
