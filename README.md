@@ -1,4 +1,4 @@
-# IHA Tespit ve Takip (Anti-UAV kizilotesi)
+# İHA'LARA KARŞI SAVUNMA İÇİN KIZILÖTESİ VİDEOLARDA GELİŞTİRİLMİŞ TESPİT VE TAKİP YÖNTEMLERİ
 
 "UAV Hunter" (Zhang vd., Drones, 2024) makalesindeki tespit ve takip hattinin, ag yakalama kismi olmadan,
 kendi uygulamamiza donusturulmus ve gelistirilmis hali. Girdi bir kizilotesi (IR) video, cikti kutu ve kimlik
