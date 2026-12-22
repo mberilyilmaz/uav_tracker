@@ -1,4 +1,4 @@
-# İHA'LARA KARŞI SAVUNMA İÇİN KIZILÖTESİ VİDEOLARDA GELİŞTİRİLMİŞ TESPİT VE TAKİP YÖNTEMLERİ
+# İHA'lara Karşı Savunma İçin Kızılötesi Videolarda Geliştirilmiş Tespit ve Takip Yöntemleri
 
 "UAV Hunter" (Zhang vd., Drones, 2024) makalesindeki tespit ve takip hattinin, ag yakalama kismi olmadan,
 kendi uygulamamiza donusturulmus ve gelistirilmis hali. Girdi bir kizilotesi (IR) video, cikti kutu ve kimlik
